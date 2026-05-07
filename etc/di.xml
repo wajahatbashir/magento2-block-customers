@@ -1,0 +1,51 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+
+    <!-- ── Login & account creation ──────────────────────────────────────── -->
+    <type name="Magento\Customer\Model\AccountManagement">
+        <plugin name="wb_block_customer_account_management"
+                type="WB\BlockedCustomerByEmail\Plugin\AccountManagementPlugin"
+                sortOrder="1"/>
+    </type>
+
+    <!-- ── Add-to-cart (stop stock-holding at the earliest possible gate) ── -->
+    <type name="Magento\Checkout\Model\Cart">
+        <plugin name="wb_block_customer_cart"
+                type="WB\BlockedCustomerByEmail\Plugin\CartPlugin"
+                sortOrder="1"/>
+    </type>
+
+    <!--
+        CartPlugin needs CustomerSession. Using the proxy prevents session
+        initialisation in CLI/cron contexts where Cart is never actually called.
+    -->
+    <type name="WB\BlockedCustomerByEmail\Plugin\CartPlugin">
+        <arguments>
+            <argument name="customerSession" xsi:type="object">Magento\Customer\Model\Session\Proxy</argument>
+        </arguments>
+    </type>
+
+    <!-- ── Final gate: order submission (covers frontend, REST API, admin) ── -->
+    <type name="Magento\Quote\Model\QuoteManagement">
+        <plugin name="wb_block_customer_quote_submit"
+                type="WB\BlockedCustomerByEmail\Plugin\QuoteManagementPlugin"
+                sortOrder="1"/>
+    </type>
+
+    <!-- ── REST API pre-validation service ───────────────────────────────── -->
+    <preference for="WB\BlockedCustomerByEmail\Api\BlockValidationInterface"
+                type="WB\BlockedCustomerByEmail\Model\BlockValidation"/>
+
+    <!--
+        ForceLogoutBlockedCustomer observer uses CustomerSession.
+        Declare the proxy so instantiation is deferred and the observer
+        never breaks CLI/cron contexts.
+    -->
+    <type name="WB\BlockedCustomerByEmail\Observer\ForceLogoutBlockedCustomer">
+        <arguments>
+            <argument name="customerSession" xsi:type="object">Magento\Customer\Model\Session\Proxy</argument>
+        </arguments>
+    </type>
+
+</config>

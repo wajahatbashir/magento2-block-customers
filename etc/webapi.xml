@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Webapi:etc/webapi.xsd">
+    <!--
+        Anonymous endpoint so the checkout JS can call it without an auth token.
+        It only checks the block list — no sensitive data is exposed.
+    -->
+    <route url="/V1/wb-blocked/validate" method="POST">
+        <service class="WB\BlockedCustomerByEmail\Api\BlockValidationInterface" method="validate"/>
+        <resources>
+            <resource ref="anonymous"/>
+        </resources>
+    </route>
+</routes>

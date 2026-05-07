@@ -1,0 +1,64 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <tab id="wajahatbashir" translate="label" sortOrder="100">
+            <label>💻 WB</label>
+        </tab>
+
+        <section id="wb_blockedcustomerbyemail" translate="label" sortOrder="900"
+                 showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Block Customers &amp; Guests</label>
+            <tab>wajahatbashir</tab>
+            <resource>WB_BlockedCustomerByEmail::config</resource>
+
+            <!-- ====== General ====== -->
+            <group id="general" translate="label" sortOrder="10"
+                   showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>General Settings</label>
+
+                <field id="enabled" translate="label" type="select" sortOrder="10"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Enable Module</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+
+                <field id="blocked_emails" translate="label comment" type="textarea" sortOrder="20"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Blocked Emails</label>
+                    <comment><![CDATA[One email per line, or comma-separated. Case-insensitive.<br/>Blocks: login, account creation, add-to-cart (logged-in), and order placement.]]></comment>
+                </field>
+
+                <field id="blocked_email_domains" translate="label comment" type="textarea" sortOrder="30"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Blocked Email Domains</label>
+                    <comment><![CDATA[One domain per line, or comma-separated. Example: <code>@tempmail.com, @guerrillamail.com</code><br/>Blocks entire domain — useful against disposable/fake email providers.]]></comment>
+                </field>
+            </group>
+
+            <!-- ====== Additional Blocking Rules ====== -->
+            <group id="blocking" translate="label" sortOrder="20"
+                   showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Additional Blocking Rules</label>
+
+                <field id="blocked_phones" translate="label comment" type="textarea" sortOrder="10"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Blocked Phone Numbers</label>
+                    <comment><![CDATA[One phone per line, or comma-separated. Digits only are compared (formatting ignored).<br/>Example: <code>03001234567</code> blocks <code>0300-123-4567</code> too.]]></comment>
+                </field>
+
+                <field id="blocked_ips" translate="label comment" type="textarea" sortOrder="20"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Blocked IP Addresses</label>
+                    <comment><![CDATA[One IP per line, or comma-separated. Supports CIDR ranges (IPv4 only).<br/>Examples: <code>192.168.1.100</code> or <code>192.168.1.0/24</code><br/>Blocks at add-to-cart and order placement. Also blocks login if IP is restricted.]]></comment>
+                </field>
+
+                <field id="blocked_address_keywords" translate="label comment" type="textarea" sortOrder="30"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Blocked Address Keywords</label>
+                    <comment><![CDATA[One keyword per line, or comma-separated. Case-insensitive match against billing/shipping street, city, region, and postcode.<br/>Example: <code>test street, fake city, 00000</code>]]></comment>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

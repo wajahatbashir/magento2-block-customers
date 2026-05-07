@@ -1,0 +1,45 @@
+{
+    "name": "wajahatbashir/magento2-block-customers",
+    "description": "Magento 2 module to block customers and guests by email address, email domain, phone number, IP address (with CIDR support), and address keywords — blocking login, account creation, add-to-cart, and order placement.",
+    "type": "magento2-module",
+    "version": "1.1.0",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Wajahat Bashir",
+            "email": "wajahat449@gmail.com",
+            "homepage": "https://github.com/wajahatbashir",
+            "role": "Developer"
+        }
+    ],
+    "keywords": [
+        "magento2",
+        "magento",
+        "block customer",
+        "block email",
+        "block ip",
+        "block phone",
+        "fraud prevention",
+        "order restriction",
+        "guest restriction",
+        "stock holding prevention",
+        "fake order prevention"
+    ],
+    "homepage": "https://github.com/wajahatbashir/magento2-block-customers",
+    "support": {
+        "issues": "https://github.com/wajahatbashir/magento2-block-customers/issues",
+        "source": "https://github.com/wajahatbashir/magento2-block-customers"
+    },
+    "require": {
+        "php": "~7.3.0||~7.4.0||~8.1.0||~8.2.0||~8.3.0",
+        "magento/framework": ">=102.0"
+    },
+    "autoload": {
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "WB\\BlockedCustomerByEmail\\": ""
+        }
+    }
+}

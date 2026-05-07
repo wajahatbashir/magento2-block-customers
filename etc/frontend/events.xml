@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd">
+    <!--
+        Fires on every frontend page load (not REST API / admin).
+        Forces logout of any customer whose email is on the block list,
+        invalidating sessions that existed before the block was applied.
+    -->
+    <event name="controller_action_predispatch">
+        <observer name="wb_force_logout_blocked_customer"
+                  instance="WB\BlockedCustomerByEmail\Observer\ForceLogoutBlockedCustomer"/>
+    </event>
+</config>
